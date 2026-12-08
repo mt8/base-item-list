@@ -3,8 +3,8 @@ Contributors: mt8.biz, shimakyohsuke, masakawai
 Donate link: https://mt8.biz
 Tags: BASE,ec,shortcode
 Requires at least: 5.9
-Tested up to: 6.9.4
-Stable tag: 3.0.0
+Tested up to: 7.2
+Stable tag: 3.0.1
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,28 +12,29 @@ Display BASE(https://thebase.in/) Item List by shortcode [BASE_ITEM]
 
 == Description ==
 
-BASE商品情報をリスト表示するショートコード:[BASE_ITEM] を使用可能にします。
+Adds the shortcode [BASE_ITEM], which displays a list of items from your BASE (https://thebase.in/) shop.
 
-= ショートコードパラメータ =
+= Shortcode parameters =
 
-* q: 検索キーワード
-* order: 並び替え項目。list_order、modifiedのいずれか（未指定時: キーワードマッチ度順）
-* sort: 並び順。asc か desc のいずれか（未指定時: desc）
-* limit: 表示する商品数。 (MAX: 100)（未指定時：10）
-* cache: APIの結果をキャッシュする時間（秒）です。（未指定時：60）
-* name: 複数エリアに設置する場合に指定します。この名前をキーにキャッシュが作成されます。（未指定時：base_item_list）
+* q: Search keyword.
+* fields: Fields to search, comma separated. Any of title, detail and categories (default: title,detail,categories).
+* order: Sort key. Either list_order or modified (default: keyword relevance).
+* sort: Sort direction. Either asc or desc (default: desc).
+* limit: Number of items to display, up to 100 (default: 10).
+* cache: How long the API result is cached, in seconds (default: 60).
+* name: Cache name. Set a different name for each place you use the shortcode; the cache is stored under this name (default: cache).
 
-= 出力テンプレート =
+= Output template =
 
-デフォルトのテンプレートはプラグインディレクトリ内にある「/template/base_items.php」です。
+The default template is `/template/base_items.php` in the plugin directory.
 
-有効化しているテーマフォルダ内にこのファイルをコピーすることでオリジナルの表示をさせることができます。
+Copy this file into your active theme's directory to customize the output.
 
-= 設定 =
+= Settings =
 
-管理画面 -> BASE Item Listより、BASE APIのアプリ情報を設定して下さい。
+Enter your BASE API application details under BASE Item List in the admin menu.
 
-※ BASE APIは事前に申請が必要です。https://developers.thebase.in/
+Note: you need to apply for BASE API access beforehand. https://developers.thebase.in/
 
 == Installation ==
 
@@ -49,71 +50,77 @@ Not yet.
 == Changelog ==
 
 = 1.0.0 =
-* 初版リリース
+* Initial release
 
 = 1.0.1 =
-* readme.txt修正
+* Fixed readme.txt
 
 = 1.0.2 =
-* バグ修正
+* Bug fixes
 
 = 1.0.3 =
-* 4.8でのテスト
-* shop_idについて記載
+* Tested with 4.8
+* Documented shop_id
 
 = 1.0.4 =
-* 5.2でのテスト
-* バグ修正
-* 管理画面の説明を変更
+* Tested with 5.2
+* Bug fixes
+* Updated the descriptions on the admin screen
 
 = 1.1.1 =
-* デフォルトCSS機能の実装
+* Added the default CSS feature
 
 = 1.1.2 =
-* 5.6での動作確認
+* Tested with 5.6
 
 = 1.1.3 =
-* sortパラメータ追加
-* API呼び出し失敗時にエラーログ出力する
-* 5.7での動作確認
+* Added the sort parameter
+* API failures are now written to the error log
+* Tested with 5.7
 
 = 1.1.4 =
-* list_orderでのソート追加
+* Added sorting by list_order
 
 = 1.1.5 =
-* GitHub Actions でのCD/CI 対応
+* CI/CD with GitHub Actions
 
 = 1.1.6 =
-* 未使用ファイルを削除
+* Removed unused files
 
 = 1.1.7 =
-* 未使用ファイルを削除
+* Removed unused files
 
 = 1.1.8 =
-* コード整理
+* Code cleanup
 
 = 1.2 =
-* API認証のベータ機能公開
+* Released API authentication as a beta feature
 
 = 1.2.2 =
-* ベター機能のアップデート
+* Updated the beta feature
 
 = 2.0.0 =
-* 検索APIの廃止
+* Removed the discontinued search API
 
 = 2.0.1 =
-* BASE認証時のセキュリティチェック
+* Added a security check to BASE authentication
 
 = 2.0.2 =
 * Tested up to 6.2
 
 = 2.0.3 =
-* ショートコードパラメータにfields追加：https://docs.thebase.in/docs/api/items/search Props to masakawai
+* Added the fields shortcode parameter: https://docs.thebase.in/docs/api/items/search Props to masakawai
 
 = 3.0.0 =
-* 管理画面を @wordpress/components ベースの React UI にリプレース
-* 設定保存・認証開始を REST API 経由に変更（base-item-list/v1）
-* PHPUnit / PHPCS / Jest による単体テストと CI を整備
-* 重複していたサブメニューを 1 つに集約
-* エラーログに発生日時を表示
+* Replaced the admin screen with a React UI built on @wordpress/components
+* Settings are saved and authentication is started through the REST API (base-item-list/v1)
+* Added unit tests (PHPUnit, PHPCS, Jest) and CI
+* Merged the duplicated submenus into one
+* The error log now shows when the error occurred
 * Tested up to 6.9.4
+
+= 3.0.1 =
+* Tested up to 7.2
+* The access token is no longer written to the error log when an API request fails
+* Added the License header and a version to the default stylesheet
+* Translated readme.txt into English

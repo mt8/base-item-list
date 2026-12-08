@@ -61,12 +61,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 	<div class="base_items">
 		<ul class="base_items_list">
-		<?php foreach ( $base_items as $item ) : ?>
+		<?php foreach ( $base_items as $base_item ) : ?>
 			<li class="base_item">
-				<dt><span class="base_item_title"><?php echo esc_html( $item->title ); ?></span></dt>
+				<dt><span class="base_item_title"><?php echo esc_html( $base_item->title ); ?></span></dt>
 				<dd>
-					<a href="<?php echo esc_url( $item->shop_url ); ?>/items/<?php echo (int) $item->item_id; ?>" target="_blank">
-						<img src="<?php echo esc_url( $item->img1_300 ); ?>" alt="<?php echo esc_attr( $item->title ); ?>">
+					<a href="<?php echo esc_url( $base_item->shop_url ); ?>/items/<?php echo (int) $base_item->item_id; ?>" target="_blank">
+						<img src="<?php echo esc_url( $base_item->img1_300 ); ?>" alt="<?php echo esc_attr( $base_item->title ); ?>">
 					</a>
 				</dd>
 			</li>

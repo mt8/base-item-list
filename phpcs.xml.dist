@@ -27,13 +27,8 @@
 		<exclude name="Squiz.Commenting.InlineComment.InvalidEndChar"/>
 		<!-- The plugin pre-dates Yoda; not worth churning. -->
 		<exclude name="WordPress.PHP.YodaConditions.NotYoda"/>
-		<!-- error_log() and var_export() are used intentionally to surface API errors. -->
-		<exclude name="WordPress.PHP.DevelopmentFunctions.error_log_error_log"/>
-		<exclude name="WordPress.PHP.DevelopmentFunctions.error_log_var_export"/>
 		<!-- Strict in_array() comparisons are not required for these small fixed allow-lists. -->
 		<exclude name="WordPress.PHP.StrictInArray.MissingTrueStrict"/>
-		<!-- Resource versioning is delegated to wp.org's plugin version. -->
-		<exclude name="WordPress.WP.EnqueuedResourceParameters.MissingVersion"/>
 		<!-- Project convention: keep docblocks light. Public APIs are documented inline where helpful. -->
 		<exclude name="Squiz.Commenting.FileComment.Missing"/>
 		<exclude name="Squiz.Commenting.FileComment.WrongStyle"/>

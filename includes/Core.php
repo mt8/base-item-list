@@ -17,6 +17,16 @@ class Core {
 		update_option( self::LAST_ERROR_TIME_OPTION_KEY, time(), false );
 	}
 
+	/**
+	 * Writes an API failure to the PHP error log so site owners can diagnose it.
+	 *
+	 * @param string $message What went wrong.
+	 */
+	private static function log( string $message ): void {
+		// phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- Intentional: API failures are reported to the site's error log.
+		error_log( 'BASE Item List API Error: ' . $message );
+	}
+
 	public function register_hooks() {
 
 		$admin = new Admin();
@@ -103,8 +113,7 @@ class Core {
 			return $this->item_list( $json->items );
 
 		} catch ( Exception $ex ) {
-			error_log( '==========BASE Item List API Error==========' );
-			error_log( 'エラー:' . $ex->getMessage() );
+			self::log( 'エラー:' . $ex->getMessage() );
 			self::store_last_error( 'エラー:' . $ex->getMessage() );
 			return '';
 		}
@@ -116,8 +125,7 @@ class Core {
 
 		$token = $auth->get_access_token();
 		if ( empty( $token ) ) {
-			error_log( '==========BASE Item List API Error==========' );
-			error_log( 'アクセストークンが取得できません。認証してください。' );
+			self::log( 'アクセストークンが取得できません。認証してください。' );
 			self::store_last_error( 'アクセストークンが取得できません。認証してください。' );
 			return null;
 		}
@@ -138,15 +146,14 @@ class Core {
 		$response = wp_remote_get( self::BASE_API_ITEMS_URL, $args );
 
 		if ( 200 !== wp_remote_retrieve_response_code( $response ) ) {
-			error_log( '==========BASE Item List API Error==========' );
-			error_log( 'Request Params:   ' . var_export( $args, true ) );
-			error_log( 'Response Code:    ' . wp_remote_retrieve_response_code( $response ) );
-			error_log( 'Response Message: ' . wp_remote_retrieve_response_message( $response ) );
-			self::store_last_error(
-				var_export( $args, true ) . PHP_EOL .
-				'(' . wp_remote_retrieve_response_code( $response ) . ')' .
-				wp_remote_retrieve_response_message( $response )
-			);
+			// Only the search parameters are recorded; the Authorization header holds the access token.
+			$params  = wp_json_encode( $args['body'] );
+			$code    = wp_remote_retrieve_response_code( $response );
+			$message = wp_remote_retrieve_response_message( $response );
+			self::log( 'Request Params:   ' . $params );
+			self::log( 'Response Code:    ' . $code );
+			self::log( 'Response Message: ' . $message );
+			self::store_last_error( $params . PHP_EOL . '(' . $code . ')' . $message );
 			return null;
 		}
 
@@ -176,9 +183,12 @@ class Core {
 	public function wp_enqueue_scripts() {
 		// The default stylesheet is always enqueued; the `use_default_css` option is currently
 		// a no-op kept for backwards compatibility with stored settings.
+		$css_file = dirname( __DIR__ ) . '/assets/css/base-item-list.css';
 		wp_enqueue_style(
 			'base-item-list',
-			plugins_url( '/assets/css/base-item-list.css', __DIR__ )
+			plugins_url( '/assets/css/base-item-list.css', __DIR__ ),
+			array(),
+			(string) filemtime( $css_file )
 		);
 	}
 }

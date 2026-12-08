@@ -4,8 +4,10 @@
 	Plugin URI: https://github.com/mt8/base-item-list
 	Description: Display BASE(https://thebase.in/) Item List by shortcode [BASE_ITEM]
 	Author: mt8.biz, shimakyohsuke
-	Version: 3.0.0
+	Version: 3.0.1
 	Author URI: https://mt8.biz
+	License: GPLv2 or later
+	License URI: http://www.gnu.org/licenses/gpl-2.0.html
 	Domain Path: /languages
 	Text Domain: base-item-list
 */
@@ -33,5 +35,5 @@ require_once __DIR__ . '/includes/Admin/Admin.php';
 require_once __DIR__ . '/includes/Admin/View.php';
 require_once __DIR__ . '/includes/Auth.php';
 require_once __DIR__ . '/includes/Rest/SettingsController.php';
-$bilo = new \mt8\BaseItemList\Core();
-$bilo->register_hooks();
+$base_item_list_core = new \mt8\BaseItemList\Core();
+$base_item_list_core->register_hooks();
