@@ -321,7 +321,12 @@ class CoreTest extends TestCase {
 		Functions\when( 'get_option' )->justReturn( array( 'use_default_css' => '1' ) );
 		Functions\expect( 'wp_enqueue_style' )
 			->once()
-			->with( 'base-item-list', \Mockery::pattern( '#/assets/css/base-item-list\.css$#' ) );
+			->with(
+				'base-item-list',
+				\Mockery::pattern( '#/assets/css/base-item-list\.css$#' ),
+				array(),
+				\Mockery::pattern( '/^\d+$/' )
+			);
 
 		( new Core() )->wp_enqueue_scripts();
 	}
